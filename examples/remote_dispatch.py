@@ -7,7 +7,7 @@ and the dispatcher share one lock. The reentrancy trick is identical to gpu_run.
 honor an inherited GPU_LOCK_HELD and skip re-locking, and respect a skip flag for
 non-GPU work (builds, uploads) that happens to run on the same box.
 
-This is a generic skeleton — replace the dispatch body with your own call.
+This is a generic skeleton - replace the dispatch body with your own call.
 """
 import fcntl
 import os
@@ -19,7 +19,7 @@ GPU_LOCK_PATH = os.environ.get("GPU_LOCK_PATH", "/tmp/gpu.lock")
 
 def gpu_dispatch(argv, is_gpu_job=True, timeout=600):
     # Lock only for GPU work, and skip if an ancestor already holds it (GPU_LOCK_HELD) or the caller
-    # marked this dispatch as non-GPU (GPU_SKIP_LOCK=1 — e.g. a build/publish that never touches VRAM).
+    # marked this dispatch as non-GPU (GPU_SKIP_LOCK=1 - e.g. a build/publish that never touches VRAM).
     need_lock = (
         is_gpu_job
         and not os.environ.get("GPU_LOCK_HELD")

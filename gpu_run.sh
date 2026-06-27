@@ -1,6 +1,6 @@
 #!/bin/bash
-# gpu_run.sh — GPU MUTEX. Serializes every GPU job through one shared flock so independent callers
-# (two agent loops, cron jobs, terminals — whatever) never load a model into VRAM at the same time
+# gpu_run.sh - GPU MUTEX. Serializes every GPU job through one shared flock so independent callers
+# (two agent loops, cron jobs, terminals - whatever) never load a model into VRAM at the same time
 # and OOM/corrupt each other. CPU work is unaffected; only GPU jobs serialize.
 #
 # Usage:  gpu_run.sh <command...>
@@ -9,13 +9,13 @@
 #
 # Every caller that touches the GPU MUST go through this. flock holds the lock for the duration;
 # any other caller blocks until it's free, then proceeds. The lock is released automatically on
-# exit/crash/kill (kernel advisory lock tied to the fd) — there is no stale-lock to clean up.
+# exit/crash/kill (kernel advisory lock tied to the fd) - there is no stale-lock to clean up.
 #
 # Config:
 #   GPU_LOCK_PATH   lock file (default /tmp/gpu.lock)
 LOCK="${GPU_LOCK_PATH:-/tmp/gpu.lock}"
 
-# Reentrancy: if an ancestor already holds the lock, don't re-acquire — otherwise a wrapped command
+# Reentrancy: if an ancestor already holds the lock, don't re-acquire - otherwise a wrapped command
 # that internally calls another wrapped command would deadlock waiting on a lock its own parent holds.
 if [ -n "${GPU_LOCK_HELD:-}" ]; then
   exec "$@"
