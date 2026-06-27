@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/banner.svg" alt="gpu-cpu-mutex" width="100%">
+</p>
+
 # gpu-cpu-mutex
 
 Flock-based GPU mutex and CPU/RAM guard for shared single-GPU machines.

@@ -1,0 +1,232 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b110c"/>
+      <stop offset="1" stop-color="#050805"/>
+    </linearGradient>
+    <linearGradient id="pkgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#141c18"/>
+      <stop offset="1" stop-color="#090d0b"/>
+    </linearGradient>
+    <radialGradient id="dieGrad" cx="0.5" cy="0.4" r="0.75">
+      <stop offset="0" stop-color="#13231c"/>
+      <stop offset="1" stop-color="#060c08"/>
+    </radialGradient>
+    <linearGradient id="shackleGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe6a8"/>
+      <stop offset="0.4" stop-color="#f0b050"/>
+      <stop offset="0.72" stop-color="#b8701c"/>
+      <stop offset="1" stop-color="#e6a040"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffd07a"/>
+      <stop offset="0.5" stop-color="#ff9d00"/>
+      <stop offset="1" stop-color="#cc6e00"/>
+    </linearGradient>
+    <linearGradient id="wordGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dfff5a"/>
+      <stop offset="0.5" stop-color="#9fe820"/>
+      <stop offset="1" stop-color="#5fa800"/>
+    </linearGradient>
+    <radialGradient id="greenGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#9fe820" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#9fe820" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32,0 L0,0 L0,32" fill="none" stroke="#16261a" stroke-width="1"/>
+      <circle cx="0" cy="0" r="1.2" fill="#274a2c"/>
+    </pattern>
+    <pattern id="gridMajor" width="128" height="128" patternUnits="userSpaceOnUse">
+      <path d="M128,0 L0,0 L0,128" fill="none" stroke="#1f3a26" stroke-width="1.2"/>
+    </pattern>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="3.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="320" fill="url(#bgGrad)"/>
+  <rect width="1280" height="320" fill="url(#grid)"/>
+  <rect width="1280" height="320" fill="url(#gridMajor)"/>
+
+  <!-- background circuit traces -->
+  <g stroke="#357a3a" stroke-width="1.6" fill="none" opacity="0.6" stroke-linecap="round">
+    <path d="M460,80 H524 V136 H600 H660"/>
+    <path d="M444,250 H500 V214 H560 V250"/>
+    <path d="M660,274 H720 V232"/>
+    <path d="M1280,52 H1212 V96 H1150"/>
+    <path d="M0,300 H64 V256 H104"/>
+    <path d="M540,300 H600 V280"/>
+    <path d="M700,40 H760 V80"/>
+    <path d="M620,150 H700"/>
+    <path d="M1200,230 H1260 V196"/>
+  </g>
+  <g fill="#46a046" opacity="0.75">
+    <circle cx="524" cy="80" r="2.4"/>
+    <circle cx="600" cy="136" r="2.4"/>
+    <circle cx="660" cy="136" r="2.7"/>
+    <circle cx="500" cy="250" r="2.4"/>
+    <circle cx="560" cy="214" r="2.4"/>
+    <circle cx="720" cy="232" r="2.4"/>
+    <circle cx="1212" cy="52" r="2.4"/>
+    <circle cx="1150" cy="96" r="2.7"/>
+    <circle cx="64" cy="300" r="2.4"/>
+    <circle cx="104" cy="256" r="2.4"/>
+    <circle cx="760" cy="80" r="2.4"/>
+    <circle cx="620" cy="150" r="2.4"/>
+    <circle cx="700" cy="150" r="2.7"/>
+    <circle cx="1260" cy="196" r="2.4"/>
+  </g>
+
+  <!-- green aura behind lock -->
+  <ellipse cx="280" cy="205" rx="215" ry="152" fill="url(#greenGlow)"/>
+
+  <!-- ===== GPU-DIE PADLOCK BODY ===== -->
+  <rect x="140" y="110" width="280" height="190" rx="14" fill="url(#pkgGrad)" stroke="#5fa820" stroke-width="3"/>
+  <rect x="150" y="120" width="260" height="170" rx="9" fill="none" stroke="#234a24" stroke-width="1.4"/>
+  <!-- silicon die face -->
+  <rect x="170" y="135" width="220" height="150" rx="5" fill="url(#dieGrad)" stroke="#2e5430" stroke-width="1.5"/>
+  <g stroke="#16301c" stroke-width="1">
+    <line x1="170" y1="165" x2="390" y2="165"/>
+    <line x1="170" y1="210" x2="390" y2="210"/>
+    <line x1="170" y1="255" x2="390" y2="255"/>
+    <line x1="225" y1="135" x2="225" y2="285"/>
+    <line x1="280" y1="135" x2="280" y2="285"/>
+    <line x1="335" y1="135" x2="335" y2="285"/>
+  </g>
+  <!-- die traces into keyhole -->
+  <g stroke="#5fa820" stroke-width="1.4" fill="none" opacity="0.85">
+    <path d="M225,165 L260,198"/>
+    <path d="M335,165 L300,198"/>
+    <path d="M225,255 L260,228"/>
+    <path d="M335,255 L300,228"/>
+  </g>
+  <!-- die corner registration pads -->
+  <g fill="#ffb000">
+    <rect x="176" y="141" width="7" height="7"/>
+    <rect x="377" y="141" width="7" height="7"/>
+    <rect x="176" y="272" width="7" height="7"/>
+    <rect x="377" y="272" width="7" height="7"/>
+  </g>
+  <!-- BGA contact fingers -->
+  <g fill="#ffb000">
+    <rect x="160" y="291" width="18" height="7"/>
+    <rect x="188" y="291" width="18" height="7"/>
+    <rect x="216" y="291" width="18" height="7"/>
+    <rect x="244" y="291" width="18" height="7"/>
+    <rect x="272" y="291" width="18" height="7"/>
+    <rect x="300" y="291" width="18" height="7"/>
+    <rect x="328" y="291" width="18" height="7"/>
+    <rect x="356" y="291" width="18" height="7"/>
+    <rect x="384" y="291" width="18" height="7"/>
+    <rect x="130" y="134" width="7" height="16"/>
+    <rect x="130" y="164" width="7" height="16"/>
+    <rect x="130" y="194" width="7" height="16"/>
+    <rect x="130" y="224" width="7" height="16"/>
+    <rect x="130" y="254" width="7" height="16"/>
+    <rect x="423" y="134" width="7" height="16"/>
+    <rect x="423" y="164" width="7" height="16"/>
+    <rect x="423" y="194" width="7" height="16"/>
+    <rect x="423" y="224" width="7" height="16"/>
+    <rect x="423" y="254" width="7" height="16"/>
+  </g>
+  <!-- mutex keyhole (critical section) -->
+  <g filter="url(#glow)">
+    <circle cx="280" cy="202" r="18" fill="#0a1408" stroke="#9fe820" stroke-width="3"/>
+  </g>
+  <g fill="#c8ff3a" filter="url(#softGlow)">
+    <circle cx="280" cy="199" r="9.5"/>
+    <rect x="274" y="205" width="12" height="42" rx="2"/>
+  </g>
+
+  <!-- ===== SHACKLE AS FLOCK CHAIN ===== -->
+  <path d="M197,114 C197,48 363,48 363,114" fill="none" stroke="url(#shackleGrad)" stroke-width="22" stroke-linecap="round"/>
+  <path d="M197,114 C197,48 363,48 363,114" fill="none" stroke="#ffe6a0" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+  <g fill="#1a1206">
+    <ellipse cx="199" cy="86" rx="4.5" ry="10"/>
+    <ellipse cx="226" cy="58" rx="4.5" ry="10" transform="rotate(28 226 58)"/>
+    <ellipse cx="280" cy="49" rx="10" ry="4.5"/>
+    <ellipse cx="334" cy="58" rx="4.5" ry="10" transform="rotate(-28 334 58)"/>
+    <ellipse cx="361" cy="86" rx="4.5" ry="10"/>
+  </g>
+  <g fill="#ffd070">
+    <circle cx="226" cy="58" r="2.6"/>
+    <circle cx="334" cy="58" r="2.6"/>
+  </g>
+  <rect x="188" y="104" width="18" height="20" rx="3" fill="url(#amberGrad)" stroke="#8a4d00" stroke-width="1"/>
+  <rect x="354" y="104" width="18" height="20" rx="3" fill="url(#amberGrad)" stroke="#8a4d00" stroke-width="1"/>
+
+  <!-- ===== TWO JOB-ARROWS COLLIDING (BLOCKED) ===== -->
+  <polygon points="28,146 120,146 120,137 150,155 120,173 120,164 28,164" fill="url(#amberGrad)" stroke="#8a4d00" stroke-width="1"/>
+  <g stroke="#ff9d00" stroke-width="3" stroke-linecap="round" opacity="0.55">
+    <line x1="6" y1="150" x2="22" y2="150"/>
+    <line x1="6" y1="158" x2="20" y2="158"/>
+    <line x1="6" y1="166" x2="22" y2="166"/>
+  </g>
+  <polygon points="28,226 120,226 120,217 150,235 120,253 120,244 28,244" fill="url(#amberGrad)" stroke="#8a4d00" stroke-width="1"/>
+  <g stroke="#ff9d00" stroke-width="3" stroke-linecap="round" opacity="0.55">
+    <line x1="6" y1="230" x2="22" y2="230"/>
+    <line x1="6" y1="238" x2="20" y2="238"/>
+    <line x1="6" y1="246" x2="22" y2="246"/>
+  </g>
+  <!-- reinforced barrier + impact spikes -->
+  <rect x="145" y="135" width="7" height="42" rx="2" fill="#9fe820" opacity="0.9"/>
+  <rect x="145" y="215" width="7" height="42" rx="2" fill="#9fe820" opacity="0.9"/>
+  <g stroke="#c8ff3a" stroke-width="2.5" stroke-linecap="round" filter="url(#softGlow)">
+    <line x1="152" y1="155" x2="170" y2="142"/>
+    <line x1="152" y1="155" x2="172" y2="155"/>
+    <line x1="152" y1="155" x2="170" y2="168"/>
+    <line x1="152" y1="235" x2="170" y2="222"/>
+    <line x1="152" y1="235" x2="172" y2="235"/>
+    <line x1="152" y1="235" x2="170" y2="248"/>
+  </g>
+  <!-- collision spark where the two jobs clash -->
+  <g stroke="#c8ff3a" stroke-width="2" stroke-linecap="round" filter="url(#glow)">
+    <line x1="148" y1="195" x2="148" y2="176"/>
+    <line x1="148" y1="195" x2="148" y2="214"/>
+    <line x1="148" y1="195" x2="129" y2="195"/>
+    <line x1="148" y1="195" x2="164" y2="183"/>
+    <line x1="148" y1="195" x2="164" y2="207"/>
+    <line x1="148" y1="195" x2="132" y2="183"/>
+    <line x1="148" y1="195" x2="132" y2="207"/>
+  </g>
+  <circle cx="148" cy="195" r="3" fill="#dfff5a" filter="url(#glow)"/>
+
+  <!-- ===== MUTEX WORDMARK ===== -->
+  <g filter="url(#softGlow)">
+    <g fill="url(#wordGrad)">
+      <g transform="translate(698,100) scale(1.35)"><path d="M0,0L16,0L16,100L0,100Z M54,0L70,0L70,100L54,100Z M6,0L22,0L40,100L24,100Z M48,0L64,0L46,100L30,100Z"/></g>
+      <g transform="translate(813,100) scale(1.35)"><path d="M0,0L16,0L16,84L54,84L54,0L70,0L70,100L0,100Z"/></g>
+      <g transform="translate(928,100) scale(1.35)"><path d="M0,0L70,0L70,16L43,16L43,100L27,100L27,16L0,16Z"/></g>
+      <g transform="translate(1043,100) scale(1.35)"><path d="M0,0L70,0L70,16L16,16L16,42L54,42L54,58L16,58L16,84L70,84L70,100L0,100Z"/></g>
+      <g transform="translate(1158,100) scale(1.35)"><path d="M6,0L24,0L64,100L46,100Z M46,0L64,0L24,100L6,100Z"/></g>
+    </g>
+  </g>
+
+  <!-- subtitle: amber rule + guard-symbol tags -->
+  <rect x="698" y="252" width="557" height="3" rx="1.5" fill="url(#amberGrad)"/>
+  <g>
+    <rect x="698" y="263" width="34" height="30" rx="5" fill="#0a1408" stroke="#ffb000" stroke-width="1.4"/>
+    <path d="M709,272 C709,266 721,266 721,272" fill="none" stroke="#9fe820" stroke-width="1.6"/>
+    <rect x="708" y="272" width="14" height="12" rx="2" fill="none" stroke="#9fe820" stroke-width="1.6"/>
+    <rect x="746" y="263" width="34" height="30" rx="5" fill="#0a1408" stroke="#ffb000" stroke-width="1.4"/>
+    <rect x="757" y="272" width="12" height="12" rx="1.5" fill="none" stroke="#9fe820" stroke-width="1.5"/>
+    <circle cx="763" cy="278" r="1.9" fill="#9fe820"/>
+    <rect x="794" y="263" width="34" height="30" rx="5" fill="#0a1408" stroke="#ffb000" stroke-width="1.4"/>
+    <rect x="806" y="272" width="3.5" height="13" fill="#9fe820"/>
+    <rect x="811" y="272" width="3.5" height="13" fill="#9fe820"/>
+    <rect x="816" y="272" width="3.5" height="13" fill="#9fe820"/>
+    <rect x="842" y="263" width="34" height="30" rx="5" fill="#0a1408" stroke="#ffb000" stroke-width="1.4"/>
+    <ellipse cx="855" cy="278" rx="4.5" ry="3.2" fill="none" stroke="#9fe820" stroke-width="1.5"/>
+    <ellipse cx="863" cy="278" rx="4.5" ry="3.2" fill="none" stroke="#9fe820" stroke-width="1.5"/>
+    <g fill="#ffb000">
+      <circle cx="739" cy="278" r="1.6"/>
+      <circle cx="787" cy="278" r="1.6"/>
+      <circle cx="835" cy="278" r="1.6"/>
+    </g>
+  </g>
+</svg>
